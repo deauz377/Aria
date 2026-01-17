@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aria - AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="jarvis-text">Aria</span>
+                <span class="subtitle">AI-Responsive Intelligence Assistant</span>
+            </div>
+            <div class="status-indicator">
+                <span class="status-light online"></span>
+                <span class="status-text">Online</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel - System Info -->
+            <aside class="info-panel">
+                <h3>System Status</h3>
+                <div class="status-box">
+                    <p><strong>Status:</strong> <span id="systemStatus">Initializing...</span></p>
+                    <p><strong>Time:</strong> <span id="currentTime">--:--:--</span></p>
+                    <p><strong>Date:</strong> <span id="currentDate">Loading...</span></p>
+                </div>
+                <div class="commands-box">
+                    <h4>Quick Commands</h4>
+                    <button class="cmd-btn" onclick="sendCommand('hello')">Hello</button>
+                    <button class="cmd-btn" onclick="sendCommand('what time is it')">Time</button>
+                    <button class="cmd-btn" onclick="sendCommand('what is today\'s date')">Date</button>
+                    <button class="cmd-btn" onclick="sendCommand('status')">Status</button>
+                </div>
+            </aside>
+
+            <!-- Center Panel - Chat Interface -->
+            <section class="chat-section">
+                <div class="chat-display" id="chatDisplay">
+                    <div class="message system-message">
+                        <span class="sender">Aria</span>
+                        <span class="text">Hello! I'm Aria, your personal AI assistant. How can I help you today?</span>
+                        <span class="time">System Ready</span>
+                    </div>
+                </div>
+
+                <!-- Input Section -->
+                <div class="input-section">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="commandInput" 
+                            placeholder="Enter command or question..." 
+                            autocomplete="off"
+                        >
+                        <button id="sendBtn" class="send-btn" onclick="sendCommand()">
+                            <span>Send</span>
+                        </button>
+                    </div>
+                    <div class="controls">
+                        <button id="micBtn" class="control-btn mic-btn" onclick="toggleMicrophone()">
+                            <span>🎤 Listen</span>
+                        </button>
+                        <button id="speakBtn" class="control-btn speak-btn" onclick="toggleSpeech()">
+                            <span>🔊 Speak</span>
+                        </button>
+                        <button id="clearBtn" class="control-btn clear-btn" onclick="clearChat()">
+                            <span>Clear</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel - Help -->
+            <aside class="help-panel">
+                <h3>Help & Info</h3>
+                <div class="help-box">
+                    <h4>Voice Commands</h4>
+                    <ul id="commandsList">
+                        <li><strong>🎤 Listen Button:</strong> Click once for continuous listening mode</li>
+                        <li><strong>Wake Words:</strong> "Hey Aria" or "Aria" to activate</li>
+                        <li><strong>🔊 Speak Button:</strong> Toggle voice responses on/off</li>
+                        <li><strong>Continuous Mode:</strong> Aria listens constantly for wake words</li>
+                        <li><strong>Note:</strong> Voice features require PyAudio installation</li>
+                    </ul>
+                    <h4>Available Commands</h4>
+                    <ul>
+                        <li><strong>hello</strong> - Greet Aria</li>
+                        <li><strong>help</strong> - Get assistance</li>
+                        <li><strong>time</strong> - Current time</li>
+                        <li><strong>date</strong> - Current date</li>
+                        <li><strong>status</strong> - System status</li>
+                        <li><strong>search for [query]</strong> - Search the web</li>
+                        <li><strong>wikipedia [topic]</strong> - Get Wikipedia info</li>
+                        <li><strong>weather</strong> - Get weather info</li>
+                        <li><strong>news</strong> - Get latest news</li>
+                        <li><strong>bye</strong> - Say goodbye</li>
+                    </ul>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Aria AI System v2.0 | Your Intelligent Personal Assistant</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

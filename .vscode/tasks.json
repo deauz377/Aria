@@ -1,0 +1,44 @@
+{
+    "version": "0.2.0",
+    "tasks": [
+        {
+            "label": "JARVIS Backend",
+            "type": "shell",
+            "command": "python",
+            "args": ["backend/app.py"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "isBackground": true,
+            "problemMatcher": {
+                "pattern": {
+                    "regexp": "^.*$",
+                    "file": 1,
+                    "location": 2,
+                    "message": 3
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "^.*Running on.*",
+                    "endsPattern": "^.*"
+                }
+            }
+        },
+        {
+            "label": "Frontend Server",
+            "type": "shell",
+            "command": "python",
+            "args": ["-m", "http.server", "8000", "--directory", "frontend"],
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "Install Dependencies",
+            "type": "shell",
+            "command": "pip",
+            "args": ["install", "-r", "backend/requirements.txt"],
+            "problemMatcher": []
+        }
+    ]
+}
